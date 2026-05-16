@@ -1,0 +1,13 @@
+/Users/yuwangi/Documents/www/test/longmao/577/backend/src/main/java/com/example/chat/config/AppConfig.java
+/Users/yuwangi/Documents/www/test/longmao/577/backend/src/main/java/com/example/chat/service/OpenAIService.java
+/Users/yuwangi/Documents/www/test/longmao/577/backend/src/main/java/com/example/chat/repository/UserRepository.java
+/Users/yuwangi/Documents/www/test/longmao/577/backend/src/main/java/com/example/chat/exception/GlobalExceptionHandler.java
+/Users/yuwangi/Documents/www/test/longmao/577/backend/src/main/java/com/example/chat/controller/AuthController.java
+/Users/yuwangi/Documents/www/test/longmao/577/backend/src/main/java/com/example/chat/service/WeChatService.java
+/Users/yuwangi/Documents/www/test/longmao/577/backend/src/main/java/com/example/chat/repository/ChatMessageRepository.java
+/Users/yuwangi/Documents/www/test/longmao/577/backend/src/main/java/com/example/chat/entity/User.java
+/Users/yuwangi/Documents/www/test/longmao/577/backend/src/main/java/com/example/chat/ChatApplication.java
+/Users/yuwangi/Documents/www/test/longmao/577/backend/src/main/java/com/example/chat/dto/ChatDto.java
+/Users/yuwangi/Documents/www/test/longmao/577/backend/src/main/java/com/example/chat/controller/HealthController.java
+/Users/yuwangi/Documents/www/test/longmao/577/backend/src/main/java/com/example/chat/entity/ChatMessage.java
+/Users/yuwangi/Documents/www/test/longmao/577/backend/src/main/java/com/example/chat/controller/ChatController.java

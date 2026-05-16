@@ -1,0 +1,63 @@
+
+
+services:
+  backend:
+    build: ./backend
+    container_name: chat-backend
+    ports:
+      - "8577:8577"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/chat_db?useSSL=false&serverTimezone=UTC&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+      - SPRING_DATA_REDIS_HOST=redis
+      - WECHAT_APPID=wx1234567890abcdef
+      - WECHAT_SECRET=abcdef1234567890abcdef1234567890
+      - OPENAI_API_KEY=sk-IdMtusB1laSIKy6RGqtzh8QRmW7EMlbXFif19rqpTTBjzWPF
+      - OPENAI_MODEL=gpt-5.2-chat
+      - OPENAI_API_URL=https://api.ywzxkj.com/v1/chat/completions
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - chat-net
+
+  frontend:
+    build: ./frontend
+    container_name: chat-frontend
+    ports:
+      - "3577:80"
+    depends_on:
+      - backend
+    networks:
+      - chat-net
+
+  db:
+    image: mysql:8.0
+    container_name: chat-db
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: chat_db
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-ppassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - chat-net
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  redis:
+    image: redis:7-alpine
+    container_name: chat-redis
+    networks:
+      - chat-net
+
+networks:
+  chat-net:
+    driver: bridge
+
+volumes:
+  db_data:
